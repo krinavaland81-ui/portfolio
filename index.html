@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Krina Valand | Full Stack Developer</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        /* =========================================
+           RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #07111f;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* =========================================
+           BACKGROUND
+        ========================================= */
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: #00bfff;
+            filter: blur(180px);
+            opacity: 0.12;
+            top: -150px;
+            left: -150px;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            background: #7c3aed;
+            filter: blur(180px);
+            opacity: 0.10;
+            bottom: -150px;
+            right: -150px;
+            z-index: -1;
+        }
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+
+            background: rgba(7, 17, 31, 0.82);
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        nav {
+            width: 90%;
+            max-width: 1250px;
+            margin: auto;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 18px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #38bdf8;
+        }
+
+        .logo span {
+            color: #ffffff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        nav ul li a {
+            color: #dbeafe;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #38bdf8;
+        }
+
+        /* =========================================
+           GENERAL SECTION
+        ========================================= */
+
+        section {
+            width: 90%;
+            max-width: 1250px;
+            margin: auto;
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 40px;
+            font-weight: 700;
+        }
+
+        .section-title h2 span {
+            color: #38bdf8;
+        }
+
+        .section-title p {
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+
+        /* =========================================
+           HERO
+        ========================================= */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 60px;
+
+            padding-top: 120px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .small-text {
+            color: #38bdf8;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .hero-text h1 {
+            font-size: 58px;
+            line-height: 1.15;
+            margin-bottom: 15px;
+        }
+
+        .hero-text h1 span {
+            color: #38bdf8;
+        }
+
+        .hero-text h2 {
+            font-size: 24px;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h2 span {
+            color: #38bdf8;
+        }
+
+        .hero-text p {
+            max-width: 650px;
+            color: #94a3b8;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        /* =========================================
+           BUTTONS
+        ========================================= */
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 13px 25px;
+
+            border-radius: 30px;
+
+            font-weight: 600;
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        .primary-btn {
+            background: #38bdf8;
+            color: #03111d;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(56,189,248,0.25);
+        }
+
+        .secondary-btn {
+            border: 1px solid #38bdf8;
+            color: #38bdf8;
+        }
+
+        .secondary-btn:hover {
+            background: #38bdf8;
+            color: #03111d;
+            transform: translateY(-3px);
+        }
+
+        /* =========================================
+           SOCIAL LINKS
+        ========================================= */
+
+        .socials {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .socials a {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50%;
+
+            color: #ffffff;
+
+            transition: 0.3s;
+        }
+
+        .socials a:hover {
+            color: #38bdf8;
+            border-color: #38bdf8;
+            transform: translateY(-4px);
+        }
+
+        /* =========================================
+           PROFILE IMAGE
+        ========================================= */
+
+        .hero-image {
+            width: 360px;
+            height: 360px;
+
+            position: relative;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image::before {
+            content: "";
+
+            position: absolute;
+
+            width: 100%;
+            height: 100%;
+
+            border-radius: 50%;
+
+            border: 2px solid #38bdf8;
+
+            animation: rotate 8s linear infinite;
+        }
+
+        .hero-image::after {
+            content: "";
+
+            position: absolute;
+
+            width: 92%;
+            height: 92%;
+
+            border-radius: 50%;
+
+            background: rgba(56,189,248,0.08);
+
+            box-shadow:
+                0 0 50px rgba(56,189,248,0.15),
+                inset 0 0 40px rgba(56,189,248,0.08);
+        }
+
+        .hero-image img {
+            position: relative;
+            z-index: 2;
+
+            width: 300px;
+            height: 300px;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            border: 5px solid #38bdf8;
+
+            box-shadow: 0 0 40px rgba(56,189,248,0.25);
+        }
+
+        @keyframes rotate {
+
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+
+        }
+
+        /* =========================================
+           ABOUT
+        ========================================= */
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .glass-card {
+            background: rgba(255,255,255,0.045);
+
+            border: 1px solid rgba(255,255,255,0.08);
+
+            border-radius: 20px;
+
+            padding: 30px;
+
+            backdrop-filter: blur(10px);
+
+            transition: 0.3s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(56,189,248,0.4);
+        }
+
+        .glass-card h3 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+            font-size: 21px;
+        }
+
+        .glass-card p {
+            color: #94a3b8;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        /* =========================================
+           EDUCATION
+        ========================================= */
+
+        .timeline {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .timeline-item {
+            position: relative;
+
+            padding: 25px 30px;
+
+            margin-bottom: 20px;
+
+            background: rgba(255,255,255,0.045);
+
+            border-left: 4px solid #38bdf8;
+
+            border-radius: 12px;
+
+            transition: 0.3s;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(8px);
+            background: rgba(56,189,248,0.06);
+        }
+
+        .timeline-item h3 {
+            font-size: 19px;
+            color: #ffffff;
+        }
+
+        .timeline-item h4 {
+            color: #38bdf8;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .timeline-item p {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        /* =========================================
+           SKILLS
+        ========================================= */
+
+        .skills-container {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+
+            gap: 15px;
+        }
+
+        .skill-card {
+            background: rgba(255,255,255,0.045);
+
+            border: 1px solid rgba(255,255,255,0.08);
+
+            border-radius: 15px;
+
+            padding: 20px;
+
+            text-align: center;
+
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            border-color: #38bdf8;
+        }
+
+        .skill-card i {
+            font-size: 28px;
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .skill-card h3 {
+            font-size: 14px;
+        }
+
+        /* =========================================
+           EXPERIENCE
+        ========================================= */
+
+        .experience-card {
+            max-width: 950px;
+            margin: auto;
+
+            background: rgba(255,255,255,0.045);
+
+            border: 1px solid rgba(255,255,255,0.08);
+
+            border-radius: 20px;
+
+            padding: 35px;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .experience-header h3 {
+            font-size: 22px;
+        }
+
+        .company {
+            color: #38bdf8;
+            margin-top: 5px;
+        }
+
+        .date {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .experience-card ul {
+            padding-left: 20px;
+        }
+
+        .experience-card li {
+            color: #94a3b8;
+            margin-bottom: 9px;
+            font-size: 14px;
+        }
+
+        /* =========================================
+           PROJECT
+        ========================================= */
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: rgba(255,255,255,0.045);
+
+            border: 1px solid rgba(255,255,255,0.08);
+
+            border-radius: 20px;
+
+            padding: 30px;
+
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: #38bdf8;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .project-icon {
+            width: 55px;
+            height: 55px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(56,189,248,0.1);
+
+            color: #38bdf8;
+
+            border-radius: 12px;
+
+            font-size: 24px;
+
+            margin-bottom: 20px;
+        }
+
+        .project-card h3 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            color: #94a3b8;
+            line-height: 1.7;
+            font-size: 13px;
+        }
+
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .tech {
+            background: rgba(56,189,248,0.1);
+            color: #38bdf8;
+
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+        }
+
+        /* =========================================
+           CERTIFICATIONS
+        ========================================= */
+
+        .cert-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+
+            gap: 18px;
+        }
+
+        .cert-card {
+            background: rgba(255,255,255,0.045);
+
+            padding: 22px;
+
+            border-radius: 15px;
+
+            border: 1px solid rgba(255,255,255,0.08);
+
+            transition: 0.3s;
+        }
+
+        .cert-card:hover {
+            border-color: #38bdf8;
+            transform: translateY(-5px);
+        }
+
+        .cert-card i {
+            color: #38bdf8;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .cert-card h3 {
+            font-size: 14px;
+        }
+
+        /* =========================================
+           SOFT SKILLS / LANGUAGES
+        ========================================= */
+
+        .small-grid {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 25px;
+        }
+
+        .list-card {
+            background: rgba(255,255,255,0.045);
+
+            border-radius: 18px;
+
+            padding: 30px;
+
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .list-card h3 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        .list-card ul {
+            list-style: none;
+        }
+
+        .list-card li {
+            color: #94a3b8;
+            margin-bottom: 9px;
+        }
+
+        .list-card li i {
+            color: #38bdf8;
+            margin-right: 8px;
+        }
+
+        /* =========================================
+           CONTACT
+        ========================================= */
+
+        .contact-container {
+            max-width: 800px;
+            margin: auto;
+
+            text-align: center;
+
+            background: rgba(255,255,255,0.045);
+
+            border: 1px solid rgba(255,255,255,0.08);
+
+            border-radius: 20px;
+
+            padding: 40px;
+        }
+
+        .contact-container h3 {
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .contact-container p {
+            color: #94a3b8;
+            margin-bottom: 25px;
+        }
+
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .contact-details a {
+            color: #38bdf8;
+            font-size: 14px;
+        }
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+            border-top: 1px solid rgba(255,255,255,0.08);
+
+            padding: 25px;
+
+            text-align: center;
+
+            color: #64748b;
+
+            font-size: 13px;
+        }
+
+        /* =========================================
+           MOBILE NAVIGATION
+        ========================================= */
+
+        @media(max-width: 850px) {
+
+            nav ul {
+                display: none;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 140px;
+            }
+
+            .hero-text p {
+                margin: auto;
+            }
+
+            .buttons,
+            .socials {
+                justify-content: center;
+            }
+
+            .hero-image {
+                width: 300px;
+                height: 300px;
+            }
+
+            .hero-image img {
+                width: 245px;
+                height: 245px;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+
+            .small-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-header {
+                flex-direction: column;
+            }
+
+        }
+
+        @media(max-width: 600px) {
+
+            section {
+                padding: 75px 0;
+            }
+
+            .hero-text h1 {
+                font-size: 40px;
+            }
+
+            .hero-text h2 {
+                font-size: 18px;
+            }
+
+            .section-title h2 {
+                font-size: 32px;
+            }
+
+            .hero-image {
+                width: 260px;
+                height: 260px;
+            }
+
+            .hero-image img {
+                width: 215px;
+                height: 215px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         NAVIGATION
+    ========================================== -->
+
+    <header>
+
+        <nav>
+
+            <div class="logo">
+                Krina<span>.</span>
+            </div>
+
+            <ul>
+
+                <li>
+                    <a href="#home">Home</a>
+                </li>
+
+                <li>
+                    <a href="#about">About</a>
+                </li>
+
+                <li>
+                    <a href="#education">Education</a>
+                </li>
+
+                <li>
+                    <a href="#skills">Skills</a>
+                </li>
+
+                <li>
+                    <a href="#experience">Experience</a>
+                </li>
+
+                <li>
+                    <a href="#projects">Projects</a>
+                </li>
+
+                <li>
+                    <a href="#contact">Contact</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =========================================
+         HERO
+    ========================================== -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-text">
+
+            <div class="small-text">
+                👋 Hello, I'm
+            </div>
+
+            <h1>
+                Krina <span>Valand</span>
+            </h1>
+
+            <h2>
+                BCA Student |
+                <span>Full Stack Developer</span>
+            </h2>
+
+            <p>
+
+                Motivated and enthusiastic BCA student with hands-on
+                experience in Full Stack Web Development. Skilled in
+                HTML, CSS, JavaScript, React.js, Django and SQL.
+                Passionate about creating modern web applications,
+                learning new technologies and solving real-world
+                problems.
+
+            </p>
+
+
+            <div class="buttons">
+
+                <!-- RESUME PDF -->
+
+                <a href="Krina Valand _ Resume.pdf"
+                   class="btn primary-btn"
+                   target="_blank">
+
+                    <i class="fa-solid fa-file-arrow-down"></i>
+
+                    Download Resume
+
+                </a>
+
+
+                <a href="#contact"
+                   class="btn secondary-btn">
+
+                    Contact Me
+
+                </a>
+
+            </div>
+
+
+            <!-- SOCIAL -->
+
+            <div class="socials">
+
+                <a href="https://www.linkedin.com/in/krina-valand-740788395"
+                   target="_blank"
+                   title="LinkedIn">
+
+                    <i class="fa-brands fa-linkedin-in"></i>
+
+                </a>
+
+
+                <a href="https://github.com/krinavaland81-ui"
+                   target="_blank"
+                   title="GitHub">
+
+                    <i class="fa-brands fa-github"></i>
+
+                </a>
+
+
+                <a href="mailto:krinavaland81@gmail.com"
+                   title="Email">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PROFILE PHOTO -->
+
+        <div class="hero-image">
+
+            <img src="profile.jpeg"
+                 alt="Krina Valand">
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         ABOUT
+    ========================================== -->
+
+    <section id="about">
+
+        <div class="section-title">
+
+            <h2>
+                About <span>Me</span>
+            </h2>
+
+            <p>
+                Get to know me
+            </p>
+
+        </div>
+
+
+        <div class="about-container">
+
+
+            <div class="glass-card">
+
+                <h3>
+                    Who I Am
+                </h3>
+
+                <p>
+
+                    I am a BCA student with hands-on experience in
+                    Full Stack Web Development through my internship
+                    at Information Technology Centre (ITC).
+
+                    <br><br>
+
+                    I enjoy building user-friendly websites,
+                    learning new technologies and solving
+                    real-world problems.
+
+                </p>
+
+            </div>
+
+
+            <div class="glass-card">
+
+                <h3>
+                    What I Do
+                </h3>
+
+                <p>
+
+                    I work with frontend and backend technologies
+                    including HTML, CSS, JavaScript, React.js,
+                    Django and SQL.
+
+                    <br><br>
+
+                    I have experience with responsive design,
+                    authentication, CRUD operations, database
+                    integration and frontend-backend integration.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         EDUCATION
+    ========================================== -->
+
+    <section id="education">
+
+        <div class="section-title">
+
+            <h2>
+                My <span>Education</span>
+            </h2>
+
+            <p>
+                Academic journey
+            </p>
+
+        </div>
+
+
+        <div class="timeline">
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    Bachelor of Computer Applications (BCA)
+                </h3>
+
+                <h4>
+                    Anand Commerce College, Anand, Gujarat
+                </h4>
+
+                <p>
+                    2023 – 2026 &nbsp; | &nbsp; CGPA: 7.08
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    Higher Secondary (12th)
+                </h3>
+
+                <p>
+                    Percentage: 53%
+                </p>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <h3>
+                    Secondary School (10th)
+                </h3>
+
+                <p>
+                    Percentage: 52%
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         SKILLS
+    ========================================== -->
+
+    <section id="skills">
+
+        <div class="section-title">
+
+            <h2>
+                Technical <span>Skills</span>
+            </h2>
+
+            <p>
+                Technologies I work with
+            </p>
+
+        </div>
+
+
+        <div class="skills-container">
+
+
+            <div class="skill-card">
+                <i class="fa-brands fa-html5"></i>
+                <h3>HTML5</h3>
+            </div>
+
+
+            <div class="skill-card">
+                <i class="fa-brands fa-css3-alt"></i>
+                <h3>CSS3</h3>
+            </div>
+
+
+            <div class="skill-card">
+                <i class="fa-brands fa-js"></i>
+                <h3>JavaScript</h3>
+            </div>
+
+
+            <div class="skill-card">
+                <i class="fa-brands fa-react"></i>
+                <h3>React.js</h3>
+            </div>
+
+
+            <div class="skill-card">
+                <i class="fa-brands fa-python"></i>
+                <h3>Python</h3>
+            </div>
+
+
+            <div class="skill-card">
+                <i class="fa-solid fa-server"></i>
+                <h3>Django</h3>
+            </div>
+
+
+            <div class="skill-card">
+                <i class="fa-solid fa-database"></i>
+                <h3>SQL</h3>
+            </div>
+
+
+            <div class="skill-card">
+                <i class="fa-brands fa-git-alt"></i>
+                <h3>Git</h3>
+            </div>
+
+
+            <div class="skill-card">
+                <i class="fa-brands fa-github"></i>
+                <h3>GitHub</h3>
+            </div>
+
+
+            <div class="skill-card">
+                <i class="fa-solid fa-mobile-screen"></i>
+                <h3>Responsive Design</h3>
+            </div>
+
+
+            <div class="skill-card">
+                <i class="fa-solid fa-code"></i>
+                <h3>CRUD Operations</h3>
+            </div>
+
+
+            <div class="skill-card">
+                <i class="fa-solid fa-plug"></i>
+                <h3>API Integration</h3>
+            </div>
+
+
+            <div class="skill-card">
+                <i class="fa-solid fa-database"></i>
+                <h3>Database Management</h3>
+            </div>
+
+
+            <div class="skill-card">
+                <i class="fa-solid fa-laptop-code"></i>
+                <h3>Frontend Development</h3>
+            </div>
+
+
+            <div class="skill-card">
+                <i class="fa-solid fa-layer-group"></i>
+                <h3>Full Stack Development</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         EXPERIENCE
+    ========================================== -->
+
+    <section id="experience">
+
+        <div class="section-title">
+
+            <h2>
+                Internship <span>Experience</span>
+            </h2>
+
+            <p>
+                My practical development experience
+            </p>
+
+        </div>
+
+
+        <div class="experience-card">
+
+
+            <div class="experience-header">
+
+                <div>
+
+                    <h3>
+                        Full Stack Development Intern
+                    </h3>
+
+                    <div class="company">
+                        Information Technology Centre (ITC)
+                    </div>
+
+                </div>
+
+
+                <div class="date">
+                    Oct 2025 – Nov 2025
+                </div>
+
+            </div>
+
+
+            <ul>
+
+                <li>
+                    Developed responsive web pages using HTML,
+                    CSS, JavaScript and React.js.
+                </li>
+
+                <li>
+                    Built Login and Registration modules for
+                    web applications.
+                </li>
+
+                <li>
+                    Connected React frontend with Django backend
+                    for application functionality.
+                </li>
+
+                <li>
+                    Implemented CRUD operations and database
+                    integration using SQL.
+                </li>
+
+                <li>
+                    Tested application functionality, identified
+                    bugs and improved application performance.
+                </li>
+
+                <li>
+                    Used Git for version control and development
+                    workflow.
+                </li>
+
+                <li>
+                    Worked on responsive UI and improved
+                    user experience.
+                </li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         PROJECT
+    ========================================== -->
+
+    <section id="projects">
+
+        <div class="section-title">
+
+            <h2>
+                Featured <span>Project</span>
+            </h2>
+
+            <p>
+                A project I worked on
+            </p>
+
+        </div>
+
+
+        <div class="project-grid">
+
+
+            <div class="project-card">
+
+                <div class="project-icon">
+
+                    <i class="fa-solid fa-paw"></i>
+
+                </div>
+
+
+                <h3>
+                    Pet Shop Management Website
+                </h3>
+
+
+                <p>
+
+                    Designed and developed a modern and responsive
+                    Pet Shop Management Website.
+
+                    <br><br>
+
+                    Implemented Login and Registration functionality,
+                    connected React frontend with Django backend,
+                    integrated SQL database and performed CRUD
+                    operations for effective data management.
+
+                </p>
+
+
+                <div class="tech-list">
+
+                    <span class="tech">HTML5</span>
+
+                    <span class="tech">CSS3</span>
+
+                    <span class="tech">JavaScript</span>
+
+                    <span class="tech">React.js</span>
+
+                    <span class="tech">Django</span>
+
+                    <span class="tech">SQL</span>
+
+                </div>
+
+
+                <div style="margin-top:20px;">
+
+                    <a href="https://github.com/krinavaland81-ui"
+                       target="_blank"
+                       class="btn secondary-btn">
+
+                        <i class="fa-brands fa-github"></i>
+
+                        GitHub
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         CERTIFICATIONS
+    ========================================== -->
+
+    <section id="certifications">
+
+        <div class="section-title">
+
+            <h2>
+                <span>Certifications</span>
+            </h2>
+
+            <p>
+                Courses and achievements
+            </p>
+
+        </div>
+
+
+        <div class="cert-grid">
+
+
+            <div class="cert-card">
+
+                <i class="fa-solid fa-certificate"></i>
+
+                <h3>
+                    Full Stack Development
+                    Internship Certificate
+                </h3>
+
+            </div>
+
+
+            <div class="cert-card">
+
+                <i class="fa-solid fa-award"></i>
+
+                <h3>
+                    CCC – Course on
+                    Computer Concepts
+                </h3>
+
+            </div>
+
+
+            <div class="cert-card">
+
+                <i class="fa-solid fa-file-lines"></i>
+
+                <h3>
+                    Tally Certificate
+                </h3>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         SOFT SKILLS + LANGUAGES
+    ========================================== -->
+
+    <section>
+
+        <div class="small-grid">
+
+
+            <div class="list-card">
+
+                <h3>
+                    <i class="fa-solid fa-user-check"></i>
+                    Soft Skills
+                </h3>
+
+
+                <ul>
+
+                    <li>
+                        <i class="fa-solid fa-check"></i>
+                        Problem Solving
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-check"></i>
+                        Communication
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-check"></i>
+                        Teamwork
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-check"></i>
+                        Quick Learner
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-check"></i>
+                        Time Management
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-check"></i>
+                        Adaptability
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+
+            <div class="list-card">
+
+                <h3>
+                    <i class="fa-solid fa-language"></i>
+                    Languages
+                </h3>
+
+
+                <ul>
+
+                    <li>
+                        <i class="fa-solid fa-check"></i>
+                        Gujarati
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-check"></i>
+                        Hindi
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-check"></i>
+                        English
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         CAREER OBJECTIVE
+    ========================================== -->
+
+    <section>
+
+        <div class="section-title">
+
+            <h2>
+                Career <span>Objective</span>
+            </h2>
+
+        </div>
+
+
+        <div class="glass-card">
+
+            <p>
+
+                To begin my career with a reputed organization where
+                I can apply my technical knowledge, enhance my software
+                development skills, contribute to meaningful projects,
+                and continuously learn new technologies while growing
+                as a professional software developer.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         CONTACT
+    ========================================== -->
+
+    <section id="contact">
+
+        <div class="section-title">
+
+            <h2>
+                Contact <span>Me</span>
+            </h2>
+
+            <p>
+                Let's connect and build something great
+            </p>
+
+        </div>
+
+
+        <div class="contact-container">
+
+            <h3>
+                Have an opportunity?
+            </h3>
+
+            <p>
+                I'm open to internships, fresher opportunities
+                and software development roles.
+            </p>
+
+
+            <div class="contact-details">
+
+                <a href="mailto:krinavaland81@gmail.com">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    krinavaland81@gmail.com
+
+                </a>
+
+
+                <a href="tel:+917436052161">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    +91 7436052161
+
+                </a>
+
+
+                <a href="https://www.linkedin.com/in/krina-valand-740788395"
+                   target="_blank">
+
+                    <i class="fa-brands fa-linkedin"></i>
+
+                    LinkedIn
+
+                </a>
+
+
+                <a href="https://github.com/krinavaland81-ui"
+                   target="_blank">
+
+                    <i class="fa-brands fa-github"></i>
+
+                    GitHub
+
+                </a>
+
+            </div>
+
+
+            <div class="buttons"
+                 style="justify-content:center;">
+
+                <a href="Krina Valand _ Resume.pdf"
+                   target="_blank"
+                   class="btn primary-btn">
+
+                    <i class="fa-solid fa-file-pdf"></i>
+
+                    View My Resume
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer>
+
+        <p>
+            © 2026 Krina Valand. All Rights Reserved.
+        </p>
+
+        <p style="margin-top:5px;">
+            Designed & Developed by Krina Valand
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
